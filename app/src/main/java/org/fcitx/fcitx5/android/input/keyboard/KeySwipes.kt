@@ -162,8 +162,22 @@ internal class KeySwipes(
         // the key calls its listener with itself: one target, not one per move
         val target = Target(key, def)
         val old = key.gestureListener
+        // A named space on the letter boards only. Keep the number and symbol panels' return gestures.
+        val numberFallback = (board is GroupedKeyboard || board is TextKeyboard) &&
+            def is SceneKeyDef && def.isSpace && def.shortcut == "space"
         key.gestureListener = { v, event ->
-            touch.touched(target, event, held, longPopup) || old?.invoke(v, event) ?: false
+            // Let the engine finish the touch first. An explicit shortcut, menu or selection wins.
+            when {
+                touch.touched(target, event, held, longPopup) -> true
+                numberFallback && event.type == KeyGesture.GestureType.Up &&
+                    event.totalY > 0 && !event.swipedX && !event.cancelled && !event.consumed &&
+                    !longPopup.shown && swipeWays().down -> {
+                    target.buzz()
+                    keyboard.onAction(KeyAction.LayoutSwitchAction(NumberKeyboard.Name))
+                    true
+                }
+                else -> old?.invoke(v, event) ?: false
+            }
         }
         key.cancelListener = { touch.letGo(target, held) }
     }
