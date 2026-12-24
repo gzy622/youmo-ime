@@ -153,7 +153,7 @@ class KeyShortcutRunner(
             KeyCommand.TradSimp, KeyCommand.FullWidth, KeyCommand.Punctuation, KeyCommand.Handwriting, KeyCommand.Floating,
             KeyCommand.FilterKind, KeyCommand.Toolbar, KeyCommand.Panel,
             // CommonKeyActionListener's, on the engine's thread
-            KeyCommand.Chaizi,
+            KeyCommand.Chaizi, KeyCommand.TextKeyboard, KeyCommand.SwitchChinese, KeyCommand.SwitchEnglish,
             // the field's commands are KeyShortcutCommands' own, never passed on
             KeyCommand.SelectAll, KeyCommand.Copy, KeyCommand.Cut, KeyCommand.Clear, KeyCommand.Restore,
             KeyCommand.FieldStart, KeyCommand.FieldEnd, KeyCommand.SelectToStart, KeyCommand.SelectToEnd,

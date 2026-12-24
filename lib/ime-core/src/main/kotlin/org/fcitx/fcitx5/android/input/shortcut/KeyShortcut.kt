@@ -106,7 +106,10 @@ enum class KeyCommand(val key: String, val group: Group, val stroke: Char? = nul
     Tone4("tone_4", Group.Stroke),
 
     /** The toolbar opened or folded, as the menu key's tap: the way to it with that key taken off the bar. */
-    Toolbar("toolbar", Group.Keyboard);
+    Toolbar("toolbar", Group.Keyboard),
+    TextKeyboard("text_keyboard", Group.Panel),
+    SwitchChinese("switch_chinese", Group.Keyboard),
+    SwitchEnglish("switch_english", Group.Keyboard);
 
     /** The board crate's `shortcut::Group`: what a command is, listed under it in this order; [key] its door's. */
     enum class Group(val key: String) { Edit("edit"), Cursor("cursor"), Panel("panel"), Keyboard("keyboard"), Switch("switch"), Stroke("stroke") }

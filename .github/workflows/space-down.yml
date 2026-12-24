@@ -1,4 +1,4 @@
-name: Space down - Android debug APK
+name: Configurable gestures - Android debug APK
 on:
   push:
     branches: [space-down-number]
@@ -41,7 +41,13 @@ jobs:
           sha256sum "${apk[0]}" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:
-          name: youmo-space-down-arm64-debug
+          name: youmo-gestures-arm64-debug
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+      - name: Check command groups, saved gestures and keyboard transitions
+        run: |
+          ./gradlew --build-cache "-Dorg.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8 -XX:+UseG1GC" \
+            :lib:ime-core:test --tests '*SwipeSlotsTest' \
+            :lib:engine-binding:test --tests '*RustCommandGroupsTest' \
+            :app:testDebugUnitTest --tests '*InputMethodCommandsHostTest' --tests '*ToolbarCommandsHostTest.theNumberPadOpens'

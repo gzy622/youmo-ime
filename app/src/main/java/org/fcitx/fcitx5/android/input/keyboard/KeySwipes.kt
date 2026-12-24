@@ -9,8 +9,6 @@ import androidx.annotation.Keep
 import org.fcitx.fcitx5.android.data.prefs.AppPrefs
 import org.fcitx.fcitx5.android.data.prefs.ManagedPreference
 import org.fcitx.fcitx5.android.R
-import org.fcitx.fcitx5.android.core.FcitxKeyMapping
-import org.fcitx.fcitx5.android.core.InputMethodNames
 import org.fcitx.fcitx5.android.engine.rs.RustKeySwipes
 import org.fcitx.fcitx5.android.input.keyboard.canvas.KeyboardCanvasView
 import org.fcitx.fcitx5.android.input.popup.PopupAction
@@ -164,33 +162,8 @@ internal class KeySwipes(
         // the key calls its listener with itself: one target, not one per move
         val target = Target(key, def)
         val old = key.gestureListener
-        // A named space on the letter boards only. Keep the number and symbol panels' return gestures.
-        val numberFallback = (board is GroupedKeyboard || board is TextKeyboard) &&
-            def is SceneKeyDef && def.isSpace && def.shortcut == "space"
-        // Match KP_0 by action, including custom pads where the key has no shortcut name.
-        val padZero = board is NumberKeyboard && def.behaviors.any {
-            it is KeyDef.Behavior.Press && (it.action as? KeyAction.SymAction)?.sym?.sym == FcitxKeyMapping.FcitxKey_KP_0
-        }
         key.gestureListener = { v, event ->
-            val down = (padZero || numberFallback) && event.type == KeyGesture.GestureType.Up &&
-                event.totalY > 0 && !event.swipedX && !event.cancelled && !event.consumed &&
-                !longPopup.shown && swipeWays().down
-            // An empty character swipe would type a zero. Finish it as cancelled before switching.
-            when {
-                padZero && down && !touch.holds && !hasDownCommand(def) -> {
-                    touch.touched(target, event.copy(cancelled = true), held, longPopup)
-                    target.buzz()
-                    keyboard.onAction(KeyAction.SwitchInputMethodAction(InputMethodNames.KEYBOARD))
-                    true
-                }
-                touch.touched(target, event, held, longPopup) -> true
-                numberFallback && down -> {
-                    target.buzz()
-                    keyboard.onAction(KeyAction.LayoutSwitchAction(NumberKeyboard.Name))
-                    true
-                }
-                else -> old?.invoke(v, event) ?: false
-            }
+            touch.touched(target, event, held, longPopup) || old?.invoke(v, event) ?: false
         }
         key.cancelListener = { touch.letGo(target, held) }
     }

@@ -148,10 +148,13 @@ pub enum KeyCommand {
     Tone4,
     /// The toolbar opened or folded, as the menu key's tap: the way to it with that key taken off the bar.
     Toolbar,
+    TextKeyboard,
+    SwitchChinese,
+    SwitchEnglish,
 }
 
 impl KeyCommand {
-    pub const ALL: [(KeyCommand, &str, Group); 44] = [
+    pub const ALL: [(KeyCommand, &str, Group); 47] = [
         (KeyCommand::SelectAll, "select_all", Group::Cursor),
         (KeyCommand::Copy, "copy", Group::Edit),
         (KeyCommand::Cut, "cut", Group::Edit),
@@ -196,6 +199,9 @@ impl KeyCommand {
         (KeyCommand::Tone3, "tone_3", Group::Stroke),
         (KeyCommand::Tone4, "tone_4", Group::Stroke),
         (KeyCommand::Toolbar, "toolbar", Group::Keyboard),
+        (KeyCommand::TextKeyboard, "text_keyboard", Group::Panel),
+        (KeyCommand::SwitchChinese, "switch_chinese", Group::Keyboard),
+        (KeyCommand::SwitchEnglish, "switch_english", Group::Keyboard),
     ];
 
     pub fn of_key(key: &str) -> Option<Self> {

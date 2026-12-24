@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_text_keyboard">Return to text keyboard</string>
+    <string name="shortcut_switch_chinese">Switch to Chinese</string>
+    <string name="shortcut_switch_english">Switch to English</string>
+    <string name="shortcut_mark_text_keyboard">ABC</string>
+    <string name="shortcut_mark_switch_chinese">中</string>
+    <string name="shortcut_mark_switch_english">En</string>
+    <string name="shortcut_enable_chinese">Enable a Chinese input method first</string>
+    <string name="shortcut_enable_english">Enable English first</string>
+</resources>

@@ -171,6 +171,9 @@ fn run_command<T>(port: &mut dyn Port<T>, command: KeyCommand) {
         | KeyCommand::ChooseInputMethod
         | KeyCommand::HideKeyboard
         | KeyCommand::FilterKind
+        | KeyCommand::TextKeyboard
+        | KeyCommand::SwitchChinese
+        | KeyCommand::SwitchEnglish
         | KeyCommand::Toolbar => port.pass(command),
     }
 }

@@ -348,6 +348,21 @@ class SwipeSlotsTest {
     }
 
     @Test
+    fun panelAndLanguageCommandsAreOptionalAndReassignable() {
+        val commands = listOf(KeyCommand.NumberPad, KeyCommand.Symbols, KeyCommand.TextKeyboard,
+            KeyCommand.SwitchChinese, KeyCommand.SwitchEnglish)
+        var slots = SwipeSlots.Default
+        val originalUp = slots.resolve(space, up = true)
+        assertEquals(Empty, slots.resolve(space, up = false))
+        for (command in commands) {
+            slots = SwipeSlots.parse(slots.with(space, up = false, Command(command)).serialize())
+            assertEquals(Command(command), slots.resolve(space, up = false))
+            assertEquals(originalUp, slots.resolve(space, up = true))
+        }
+        assertEquals(Empty, SwipeSlots.parse(slots.with(space, up = false, Empty).serialize()).resolve(space, up = false))
+    }
+
+    @Test
     fun everyCommandIsReadBackAsStored() {
         for (command in KeyCommand.entries) {
             val stored = "@1\tfirst-up\nfull/q.up\t${command.key}\nfull/q.up.look\ttext\nfull/w.down\t${command.key}"

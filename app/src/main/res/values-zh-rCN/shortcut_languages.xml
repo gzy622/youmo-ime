@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_text_keyboard">返回文字键盘</string>
+    <string name="shortcut_switch_chinese">切换至中文</string>
+    <string name="shortcut_switch_english">切换至英文</string>
+    <string name="shortcut_mark_text_keyboard">文字</string>
+    <string name="shortcut_mark_switch_chinese">中文</string>
+    <string name="shortcut_mark_switch_english">英文</string>
+    <string name="shortcut_enable_chinese">请先启用中文输入法</string>
+    <string name="shortcut_enable_english">请先启用英文输入法</string>
+</resources>

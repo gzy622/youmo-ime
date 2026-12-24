@@ -72,6 +72,9 @@ class KeyShortcutLooks private constructor(@StringRes val label: Int, @DrawableR
             KeyCommand.Tone2 -> KeyShortcutLooks(R.string.shortcut_tone_2, R.drawable.ic_tone_2, R.string.shortcut_mark_tone_2)
             KeyCommand.Tone3 -> KeyShortcutLooks(R.string.shortcut_tone_3, R.drawable.ic_tone_3, R.string.shortcut_mark_tone_3)
             KeyCommand.Tone4 -> KeyShortcutLooks(R.string.shortcut_tone_4, R.drawable.ic_tone_4, R.string.shortcut_mark_tone_4)
+            KeyCommand.TextKeyboard -> KeyShortcutLooks(R.string.shortcut_text_keyboard, R.drawable.ic_baseline_keyboard_24, R.string.shortcut_mark_text_keyboard)
+            KeyCommand.SwitchChinese -> KeyShortcutLooks(R.string.shortcut_switch_chinese, R.drawable.ic_status_zh, R.string.shortcut_mark_switch_chinese)
+            KeyCommand.SwitchEnglish -> KeyShortcutLooks(R.string.shortcut_switch_english, R.drawable.ic_status_en, R.string.shortcut_mark_switch_english)
             KeyCommand.Toolbar -> KeyShortcutLooks(R.string.shortcut_toolbar, R.drawable.ic_baseline_expand_more_24, R.string.shortcut_mark_toolbar)
         }
 

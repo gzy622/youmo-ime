@@ -81,6 +81,41 @@ class InputMethodCommandsHostTest {
 
     private val im get() = fcitx.inputMethodEntryCached.uniqueName
 
+    @Test
+    fun namedLanguagesDoNotCycleAndReturnFromNumbers() {
+        prefs.set(
+            AppPrefs.getInstance().internal.keySwipes,
+            SwipeSlots.Default.with("fn/space", up = true, SwipeSlot.Command(KeyCommand.SwitchEnglish))
+                .with("fn/space", up = false, SwipeSlot.Command(KeyCommand.SwitchChinese)).serialize(),
+        )
+        start()
+        enable(InputMethodCatalog.PINYIN, InputMethodCatalog.SHUANGPIN, InputMethodCatalog.ENGLISH)
+        repeat(2) {
+            h.tap(h.key("123"))
+            swipe(space, up = true)
+            host.until("English letters") { im == InputMethodCatalog.ENGLISH && letters }
+            host.synced()
+        }
+        swipe(space, up = false)
+        host.until("first enabled Chinese method") { im == InputMethodCatalog.PINYIN }
+        assertEquals("", h.field.text.toString())
+    }
+
+    @Test
+    fun textCommandLeavesTheLanguageAlone() {
+        onSpace(KeyCommand.TextKeyboard)
+        start()
+        enable(InputMethodCatalog.PINYIN, InputMethodCatalog.ENGLISH)
+        h.tap(h.key("123"))
+        assertFalse(letters)
+        swipe(space, up = true)
+        host.synced()
+        h.idle()
+        assertTrue(letters)
+        assertEquals(InputMethodCatalog.PINYIN, im)
+        assertEquals("", h.field.text.toString())
+    }
+
     // the globe hidden, a swipe does its tap
     @Test
     @Uat("KB-113")

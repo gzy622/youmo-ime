@@ -169,6 +169,32 @@ class CommonKeyActionListener :
         switchIme(to)
     }
 
+    // Pick by language, not by position in the rotation. Never enable a new IM implicitly.
+    private fun switchLanguage(chinese: Boolean) {
+        service.postFcitxJob {
+            val current = inputMethodEntryCached.uniqueName
+            val enabled = service.switchable(enabledIme()).map { it.uniqueName }
+            val target = if (chinese) {
+                val choices = enabled.filter { InputMethodCatalog.listed(it)?.chinese == true }
+                current.takeIf { it in choices } ?: choices.firstOrNull()
+            } else {
+                InputMethodCatalog.ENGLISH.takeIf { it in enabled }
+            }
+            if (target == null) {
+                ContextCompat.getMainExecutor(context).execute {
+                    service.say(if (chinese) R.string.shortcut_enable_chinese else R.string.shortcut_enable_english)
+                }
+                return@postFcitxJob
+            }
+            if (current != target) switchIme(target)
+            ContextCompat.getMainExecutor(context).execute {
+                val window = keyboardWindow
+                window.lettersForSwitch()
+                if (!windowManager.isAttached(window)) windowManager.attachWindow(KeyboardWindow)
+            }
+        }
+    }
+
     // with one input method there is no next: the prompt to add one rather than nothing
     private suspend fun HostApi.nextInputMethodOrPrompt() {
         if (service.switchable(enabledIme()).size < 2) {
@@ -445,6 +471,9 @@ class CommonKeyActionListener :
                     // as 符's long press: on the host's thread straight after, no key let in between
                     KeyCommand.QuickInput -> afterPendingInput { triggerQuickPhrase() }
                     KeyCommand.Chaizi -> chaizi()
+                    KeyCommand.TextKeyboard -> showKeyboard(TextKeyboard.Name)
+                    KeyCommand.SwitchChinese -> switchLanguage(chinese = true)
+                    KeyCommand.SwitchEnglish -> switchLanguage(chinese = false)
                     // only a swipe's selects (BeginSwipeSelectAction): a tap's is nothing
                     KeyCommand.SwipeSelect -> {}
                     // as 🌐: what is typed left to the host's switch, not committed first
