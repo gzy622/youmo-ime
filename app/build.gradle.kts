@@ -138,9 +138,10 @@ android {
 
     buildTypes {
         release {
+            applicationIdSuffix = ".gestures"
             resValue("mipmap", "app_icon", "@mipmap/ic_launcher")
             resValue("mipmap", "app_icon_round", "@mipmap/ic_launcher_round")
-            resValue("string", "app_name", "@string/app_name_release")
+            resValue("string", "app_name", "幽默输入法·手势版")
             proguardFile("proguard-rules.pro")
         }
         debug {
