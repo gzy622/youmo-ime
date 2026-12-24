@@ -1,0 +1,47 @@
+name: Space down - Android debug APK
+on:
+  push:
+    branches: [space-down-number]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: space-down-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  debug:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-build
+        with:
+          cmake: "true"
+          downloads: save
+          handwriting: "true"
+          rust: android
+      - name: Build arm64 debug APK
+        run: ./gradlew --build-cache "-Dorg.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8 -XX:+UseG1GC" :app:assembleDebug
+      - name: Check signature and package
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          apk=(app/build/outputs/apk/debug/*.apk)
+          test "${#apk[@]}" -eq 1
+          "$tools/apksigner" verify "${apk[0]}"
+          "$tools/aapt" dump badging "${apk[0]}" > "$RUNNER_TEMP/badging.txt"
+          grep -F "package: name='io.github.sraw.youmo.debug'" "$RUNNER_TEMP/badging.txt"
+          sha256sum "${apk[0]}" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: youmo-space-down-arm64-debug
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
